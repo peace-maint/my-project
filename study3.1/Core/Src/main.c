@@ -90,10 +90,11 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_TIM1_Init();
+  MX_TIM2_Init();
   /* USER CODE BEGIN 2 */
   HAL_TIM_Base_Start(&htim1);
   step_motor_int();
-  HAL_TIM_Base_Start_IT(&htim1);
+  HAL_TIM_Base_Start_IT(&htim2);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -101,10 +102,9 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    step_motor_dri(dir_flag,520);
-    HAL_TIM_Base_Start_IT(&htim1);
 
     /* USER CODE BEGIN 3 */
+    step_motor_dri(dir_flag,20);
   }
   /* USER CODE END 3 */
 }
@@ -151,7 +151,7 @@ void SystemClock_Config(void)
 /* USER CODE BEGIN 4 */
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
-  if((htim!=NULL)&&(htim->Instance == TIM1))
+  if((htim!=NULL)&&(htim->Instance == TIM2))
   {
     dir_flag=1-dir_flag;
     

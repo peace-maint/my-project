@@ -8,7 +8,7 @@ void step_motor_dri(uint8_t dir,uint16_t angle)
         for(int i=0;i<=(angle/1.8)*4;i++)
             {
                 HAL_GPIO_TogglePin(PUL_GPIO_Port,PUL_Pin);
-                delay_us(80);
+                delay_us(500);
             }
     }
 
