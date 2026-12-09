@@ -1,9 +1,5 @@
 {
-    "folders": [
-        {
-            "path": "../study3"
-        }
-    ],
+    "folders": [],
     "settings": {
         "terminal.integrated.shellIntegration.enabled": false,
         "clangd.arguments": [
